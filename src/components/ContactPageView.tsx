@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import HeaderNav from '@/components/HeaderNav';
 import SiteFooter from '@/components/SiteFooter';
+import SubpageVideoHero from '@/components/SubpageVideoHero';
 
 const DEFAULT_SERVICES = [
   { id: 'Web & App Development', label: 'Web & App Dev', icon: '💻' },
@@ -113,27 +114,17 @@ export default function ContactPageView({
       <HeaderNav alwaysVisible={true} />
 
       <main className="subpage-main">
-        {/* Page Hero */}
-        <section className="subpage-hero">
-          <div className="container">
-            <div className="subpage-hero-inner">
-              <div className="subpage-badge">
-                <span className="pulse-dot"></span>
-                <span>GET A FREE DEMO &bull; DIRECT CONSULTATION</span>
-              </div>
-              <h1 className="subpage-title">
-                Schedule a Demo.<br />
-                <span className="headline-cyan">Accelerate Your Vision.</span>
-              </h1>
-              <p className="subpage-lead">
-                Book an interactive product demonstration or technical review with our digital architects. We will walk you through real-world builds, architectural patterns, and a custom roadmap.
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* Full-Section Video Hero */}
+        <SubpageVideoHero
+          videoSrc="/vid3.mp4"
+          ariaLabel="Contact & Demo Consultation Hero"
+          title="Schedule a Demo. "
+          gradientTitle="Accelerate Your Vision."
+          description="Book an interactive product demonstration or technical review with our digital architects. We will walk you through real-world builds, architectural patterns, and a custom roadmap."
+        />
 
         {/* Contact & Demo Form Grid */}
-        <section className="subpage-contact-section">
+        <section className="subpage-contact-section" id="contact-form-section">
           <div className="container">
             <div className="contact-page-grid">
               {/* Left Column: Form */}

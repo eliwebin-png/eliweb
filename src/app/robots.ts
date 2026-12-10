@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next';
+import { getSiteUrl } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const baseUrl = getSiteUrl();
 
   const disallowed = ['/admin/', '/api/', '/admin-login'];
 

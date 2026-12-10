@@ -5,19 +5,15 @@ import PortfolioShowcaseView from '@/components/PortfolioShowcaseView';
 import SiteFooter from '@/components/SiteFooter';
 import { prisma } from '@/lib/prisma';
 import { dbQuery } from '@/lib/db';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Portfolio | EliWeb.in — We Build Timeless Experiences',
   description: 'Explore the EliWeb.in selected works: Bespoke web applications, luxury digital commerce platforms, and cinematic brand narratives.',
-  alternates: { canonical: '/portfolio' },
-  openGraph: {
-    title: 'Portfolio | EliWeb.in — We Build Timeless Experiences',
-    description: 'Explore the EliWeb.in selected works: Bespoke web applications, luxury digital commerce platforms, and cinematic brand narratives.',
-    url: '/portfolio',
-  },
-};
+  path: '/portfolio',
+});
 
 export default async function PortfolioPage() {
   const [projectsData, siteSettingsData, footerLinksData] = await Promise.all([
@@ -51,7 +47,7 @@ export default async function PortfolioPage() {
     { id: 'fl6', column: 'company', label: 'Direct Consultation', url: '/contact' },
   ];
 
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
   const portfolioSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',

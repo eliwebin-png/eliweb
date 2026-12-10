@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 type CategoryFilter = 'All' | 'Websites' | 'Branding' | 'Applications' | 'Marketing';
 
@@ -438,143 +437,57 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
 
   return (
     <div className="ps-page-wrapper">
+      {/* Full-Section Video Hero */}
+      <section className="ps-hero-section" aria-label="Portfolio Showreel Hero">
+        <video
+          className="ps-hero-bg-video"
+          src="/vid2.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
+
+        <div className="ps-hero-video-scrim" aria-hidden="true" />
+
+        <div className="ps-container ps-hero-foreground">
+          <div className="ps-hero-content">
+            <h1 className="ps-hero-headline">
+              Crafting Timeless{' '}
+              <span className="ps-gradient-text">Digital Standards</span>
+            </h1>
+
+            <p className="ps-hero-description">
+              From high-performance headless architectures to cinematic media systems,
+              we partner with visionary enterprises across the USA, UK, and India to engineer
+              experiences that elevate market value.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <div className="ps-container">
-        {/* Editorial Headline Hero */}
+        {/* Portfolio Filters */}
+        <div className="ps-filter-pills-row" role="tablist" aria-label="Portfolio Filters">
+          {FILTER_OPTIONS.map((filter) => {
+            const isActive = activeFilter === filter;
 
-        {/* Modern Portfolio Hero */}
-        <section className="ps-hero-section">
-
-          <div className="ps-hero-layout">
-
-            {/* Left Content */}
-            <div className="ps-hero-content">
-
-              <div className="ps-hero-eyebrow">
-                <span className="ps-eyebrow-dot" />
-                <span>✦ Selected Works Archive • 2024–2026</span>
-              </div>
-
-              <h1 className="ps-hero-headline">
-                Crafting Timeless{' '}
-                <span className="ps-gradient-text">Digital Standards</span>
-              </h1>
-
-              <p className="ps-hero-description">
-                From high-performance headless architectures to cinematic media systems,
-                we partner with visionary enterprises across the USA, UK, and India to engineer
-                experiences that elevate market value.
-              </p>
-
-              <div className="ps-hero-actions">
-                <a href="#portfolio-grid" className="ps-hero-btn-primary">
-                  <span>Explore Projects</span>
-                  <span className="ps-btn-arrow">↓</span>
-                </a>
-
-                <Link href="/contact" className="ps-hero-btn-secondary">
-                  <span>Initiate a Project</span>
-                  <span className="ps-btn-arrow">→</span>
-                </Link>
-              </div>
-
-              <div className="ps-hero-metrics">
-                <div className="ps-metric-item">
-                  <strong>50+</strong>
-                  <span>High-Scale Builds</span>
-                </div>
-                <div className="ps-metric-sep" />
-                <div className="ps-metric-item">
-                  <strong>99.9%</strong>
-                  <span>Lighthouse Score</span>
-                </div>
-                <div className="ps-metric-sep" />
-                <div className="ps-metric-item">
-                  <strong>Global</strong>
-                  <span>USA • UK • India</span>
-                </div>
-              </div>
-
-            </div>
-
-            {/* Right Visual Showcase */}
-            <div className="ps-hero-visual">
-
-              <div className="ps-stage-glow" />
-
-              {/* Floating KPI Badges */}
-              <div className="ps-stage-chip-top">
-                <span>⚡</span>
-                <span>Sub-Second Speed &bull; Next.js 15</span>
-              </div>
-
-              <div className="ps-stage-chip-bottom">
-                <span>✦</span>
-                <span>Enterprise Grade Architecture</span>
-              </div>
-
-              {/* Main Desktop Browser Frame */}
-              <div className="ps-stage-macbook">
-                <div className="ps-browser-bar">
-                  <div className="ps-browser-traffic">
-                    <span className="ps-dot ps-dot-red" />
-                    <span className="ps-dot ps-dot-yellow" />
-                    <span className="ps-dot ps-dot-green" />
-                  </div>
-                  <div className="ps-browser-url">
-                    <span>🔒 eliweb.in/showcase/production</span>
-                  </div>
-                  <div className="ps-browser-status">
-                    <span>● Live</span>
-                  </div>
-                </div>
-
-                <div className="ps-browser-screen">
-                  <img
-                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
-                    alt="High-Scale Digital Product Architecture"
-                  />
-                </div>
-              </div>
-
-              {/* Overlapping Smartphone Showcase */}
-              <div className="ps-stage-phone">
-                <div className="ps-phone-notch" />
-                <div className="ps-phone-screen">
-                  <img
-                    src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=600&q=85"
-                    alt="Mobile App Architecture Preview"
-                  />
-                  <div className="ps-phone-badge">
-                    <span><span className="ps-phone-pulse" />Fluid UI</span>
-                    <span>60 FPS</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Existing Portfolio Filters */}
-          <div className="ps-filter-pills-row" role="tablist" aria-label="Portfolio Filters">
-            {FILTER_OPTIONS.map((filter) => {
-              const isActive = activeFilter === filter;
-
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`ps-filter-pill ${isActive ? 'ps-filter-pill-active' : ''}`}
-                  onClick={() => setActiveFilter(filter)}
-                >
-                  {filter}
-                </button>
-              );
-            })}
-          </div>
-
-        </section>
+            return (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`ps-filter-pill ${isActive ? 'ps-filter-pill-active' : ''}`}
+                onClick={() => setActiveFilter(filter)}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
 
 
         {/* 2-Column Responsive Portfolio Showcase Grid */}

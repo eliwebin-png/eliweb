@@ -3,8 +3,10 @@ import Script from 'next/script';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import GoogleTranslateScript from '@/components/GoogleTranslateScript';
+import { getSiteUrl, getAbsoluteOgImageUrl } from '@/lib/seo';
 
-const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+const siteUrl = getSiteUrl();
+const ogImageUrl = getAbsoluteOgImageUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -48,9 +50,11 @@ export const metadata: Metadata = {
       'EliWeb.in is your end-to-end digital partner — building powerful software products and growing your brand with data-driven digital marketing.',
     images: [
       {
-        url: '/eliweb-logo.png',
+        url: ogImageUrl,
+        secureUrl: ogImageUrl,
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: 'EliWeb.in — Modern Digital Engineering & Architecture',
       },
     ],
@@ -60,7 +64,7 @@ export const metadata: Metadata = {
     title: 'EliWeb.in | Modern Digital Engineering, Architecture & Video Craft',
     description:
       'EliWeb.in is your end-to-end digital partner — building powerful software products and growing your brand with data-driven digital marketing.',
-    images: ['/eliweb-logo.png'],
+    images: [ogImageUrl],
     creator: '@eliweb_in',
   },
   robots: {
@@ -93,7 +97,7 @@ export default function RootLayout({
     alternateName: 'EliWeb Studio',
     url: siteUrl,
     logo: `${siteUrl}/eliweb-logo.png`,
-    image: `${siteUrl}/eliweb-logo.png`,
+    image: ogImageUrl,
     description:
       'End-to-end digital engineering and software architecture partner building bespoke web apps, digital products, and brand media systems.',
     foundingDate: '2024',

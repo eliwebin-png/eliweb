@@ -4,21 +4,18 @@ import { prisma } from '@/lib/prisma';
 import { dbQuery } from '@/lib/db';
 import HeaderNav from '@/components/HeaderNav';
 import SiteFooter from '@/components/SiteFooter';
+import SubpageVideoHero from '@/components/SubpageVideoHero';
 import DigitalServicesSection from '@/components/DigitalServicesSection';
 import TrustAndVerification from '@/components/TrustAndVerification';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'About Us | EliWeb.in — Digital Engineering & Creative Atelier',
   description: 'Learn about EliWeb.in — our story, values, executive leadership, and full-stack engineering ethos.',
-  alternates: { canonical: '/about' },
-  openGraph: {
-    title: 'About Us | EliWeb.in — Digital Engineering & Creative Atelier',
-    description: 'Learn about EliWeb.in — our story, values, executive leadership, and full-stack engineering ethos.',
-    url: '/about',
-  },
-};
+  path: '/about',
+});
 
 export default async function AboutPage() {
   const [statsRaw, teamMembersRaw, valuesRaw, settingsData, aboutContentRaw, servicesRaw] = await Promise.all([
@@ -93,7 +90,7 @@ export default async function AboutPage() {
   const storyBody = aboutMap.story_body || 'Founded in 2024, EliWeb was created with a clear thesis: digital experiences must never force brands to choose between uncompromising technical speed and visual distinction.';
   const missionText = aboutMap.mission || 'Every line of code we push to Neon PostgreSQL and Next.js App Router is optimized for extreme resilience, microsecond data hydration, and seamless cross-platform rendering.';
 
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
@@ -111,20 +108,14 @@ export default async function AboutPage() {
       <HeaderNav alwaysVisible={true} />
 
       <main className="subpage-main">
-        {/* Subpage Hero */}
-        <section className="subpage-hero">
-          <div className="container subpage-hero-inner">
-            <div className="subpage-badge">
-              <span>✦ WHO WE ARE &bull; EST. 2024</span>
-            </div>
-            <h1 className="subpage-title">
-              Engineering Digital Architecture &amp; Brand Elegance
-            </h1>
-            <p className="subpage-lead">
-              EliWeb is a digital engineering atelier and creative consultancy. We architect high-performance web products, scalable cloud platforms, and magnetic digital brand ecosystems for ambitious companies worldwide.
-            </p>
-          </div>
-        </section>
+        {/* Full-Section Video Hero */}
+        <SubpageVideoHero
+          videoSrc="/vid0.mp4"
+          ariaLabel="About EliWeb Showreel Hero"
+          title="Engineering Digital Architecture & "
+          gradientTitle="Brand Elegance"
+          description="EliWeb is a digital engineering atelier and creative consultancy. We architect high-performance web products, scalable cloud platforms, and magnetic digital brand ecosystems for ambitious companies worldwide."
+        />
 
         {/* Digital Services Showcase Component connected to DB */}
         <DigitalServicesSection services={services} />

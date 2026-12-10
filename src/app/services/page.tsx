@@ -10,19 +10,15 @@ import FaqAccordion from '@/components/FaqAccordion';
 import DigitalEcosystemShowcase from '@/components/DigitalEcosystemShowcase';
 import ServicesHeroSection from '@/components/ServicesHeroSection';
 import TechnologyTicker from '@/components/TechnologyTicker';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Services | EliWeb.in — Digital Engineering, Web & Video Craft',
   description: 'Explore EliWeb.in services: Modern Web & App Development, Brand Building, Performance Digital Marketing, and Video Craft.',
-  alternates: { canonical: '/services' },
-  openGraph: {
-    title: 'Services | EliWeb.in — Digital Engineering, Web & Video Craft',
-    description: 'Explore EliWeb.in services: Modern Web & App Development, Brand Building, Performance Digital Marketing, and Video Craft.',
-    url: '/services',
-  },
-};
+  path: '/services',
+});
 
 const fallbackServices = [
   {
@@ -127,7 +123,7 @@ export default async function ServicesPage() {
     settings[s.key] = s.value;
   });
 
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
   const servicesSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

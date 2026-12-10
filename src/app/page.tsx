@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import { dbQuery } from '@/lib/db';
 import HomePageView from '@/components/HomePageView';
+import { buildPageMetadata } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,33 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
     heroData?.subtitle ||
     'EliWeb.in is your end-to-end digital partner — building powerful software products and growing your brand with data-driven digital marketing.';
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: {
-      canonical: '/',
-    },
-    openGraph: {
-      title,
-      description,
-      url: '/',
-      siteName: 'EliWeb.in',
-      images: [
-        {
-          url: settingsMap.og_image || '/eliweb-logo.png',
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [settingsMap.og_image || '/eliweb-logo.png'],
-    },
-  };
+    path: '/',
+    image: settingsMap.og_image,
+  });
 }
 
 export default async function HomePage() {

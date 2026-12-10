@@ -2,19 +2,15 @@ import React from 'react';
 import { prisma } from '@/lib/prisma';
 import { dbQuery } from '@/lib/db';
 import ContactPageView from '@/components/ContactPageView';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Contact & Demo | EliWeb.in — Direct Consultation & Technical Review',
   description: 'Schedule a tailored demo session or technical review with EliWeb digital architects. Rapid response guaranteed within 24 hours.',
-  alternates: { canonical: '/contact' },
-  openGraph: {
-    title: 'Contact & Demo | EliWeb.in — Direct Consultation & Technical Review',
-    description: 'Schedule a tailored demo session or technical review with EliWeb digital architects. Rapid response guaranteed within 24 hours.',
-    url: '/contact',
-  },
-};
+  path: '/contact',
+});
 
 export default async function ContactPage() {
   const [settingsData, servicesData] = await Promise.all([
@@ -32,7 +28,7 @@ export default async function ContactPage() {
     title: s.title,
   }));
 
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
   const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',

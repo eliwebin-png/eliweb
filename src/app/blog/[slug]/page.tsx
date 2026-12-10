@@ -6,6 +6,7 @@ import { prisma } from '@/lib/prisma';
 import { dbQuery } from '@/lib/db';
 import HeaderNav from '@/components/HeaderNav';
 import SiteFooter from '@/components/SiteFooter';
+import { getSiteUrl, getAbsoluteOgImageUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,11 +20,11 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   if (!post) {
     return { title: 'Article | EliWeb.in' };
   }
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
   const url = `${siteUrl}/blog/${slug}`;
   const title = `${post.title} | EliWeb.in Journal`;
   const description = post.excerpt;
-  const image = post.coverImageUrl || `${siteUrl}/eliweb-logo.png`;
+  const image = getAbsoluteOgImageUrl(post.coverImageUrl);
 
   return {
     title,

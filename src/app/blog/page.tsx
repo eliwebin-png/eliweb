@@ -4,20 +4,17 @@ import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { dbQuery } from '@/lib/db';
 import HeaderNav from '@/components/HeaderNav';
+import BlogHeroSection from '@/components/BlogHeroSection';
 import SiteFooter from '@/components/SiteFooter';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Blog & Insights | EliWeb.in — Engineering, Architecture & Video Craft',
   description: 'Deep dives, architectural perspectives, and growth engineering playbooks from the EliWeb technical team.',
-  alternates: { canonical: '/blog' },
-  openGraph: {
-    title: 'Blog & Insights | EliWeb.in — Engineering, Architecture & Video Craft',
-    description: 'Deep dives, architectural perspectives, and growth engineering playbooks from the EliWeb technical team.',
-    url: '/blog',
-  },
-};
+  path: '/blog',
+});
 
 export default async function BlogPage() {
   const [dbPosts, settingsData] = await Promise.all([
@@ -118,7 +115,7 @@ export default async function BlogPage() {
   const featuredArticle = articles.find((a) => a.featured) || articles[0];
   const regularArticles = articles.filter((a) => a.id !== featuredArticle.id);
 
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -136,8 +133,11 @@ export default async function BlogPage() {
       <HeaderNav alwaysVisible={true} />
 
       <main className="subpage-main">
+        {/* Full-Section Video Hero */}
+        <BlogHeroSection />
+
         {/* Featured Article */}
-        <section className="blog-featured-section">
+        <section className="blog-featured-section" id="featured-story">
           <div className="container">
             <div className="featured-article-card">
               <div className="featured-img-wrap">
