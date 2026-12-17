@@ -110,7 +110,7 @@ export default async function AboutPage() {
       <main className="subpage-main">
         {/* Full-Section Video Hero */}
         <SubpageVideoHero
-          videoSrc="/vid0.mp4"
+          videoSrc="/vid4.mp4"
           ariaLabel="About EliWeb Showreel Hero"
           title="Engineering Digital Architecture & "
           gradientTitle="Brand Elegance"

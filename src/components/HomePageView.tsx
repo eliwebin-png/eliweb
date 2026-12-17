@@ -529,6 +529,7 @@ export default function HomePageView({
                         <strong>{hero.trustPills[0] || '50+ Web & App Projects'}</strong>
                         <span>{hero.trustPills[1] || 'Full-stack Next.js & Prisma deployments'}</span>
                       </div>
+                      <span className="stack-card-arrow" aria-hidden="true">&rarr;</span>
                     </div>
 
                     <div className="hero-stack-card">
@@ -541,6 +542,7 @@ export default function HomePageView({
                         <strong>{hero.trustPills[2] || '100% Client Satisfaction'}</strong>
                         <span>{hero.trustPills[3] || '5★ Rated Agency across US, UK & India'}</span>
                       </div>
+                      <span className="stack-card-arrow" aria-hidden="true">&rarr;</span>
                     </div>
                   </div>
                 </div>
