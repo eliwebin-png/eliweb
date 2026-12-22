@@ -10,11 +10,11 @@ export interface LanguageOption {
 }
 
 export const supportedLanguages: LanguageOption[] = [
-  { code: 'EN', googleCode: 'en', name: 'English', flag: 'https://flagcdn.com/w40/us.png' },
-  { code: 'DE', googleCode: 'de', name: 'Deutsch', flag: 'https://flagcdn.com/w40/de.png' },
-  { code: 'FR', googleCode: 'fr', name: 'Français', flag: 'https://flagcdn.com/w40/fr.png' },
-  { code: 'ES', googleCode: 'es', name: 'Español', flag: 'https://flagcdn.com/w40/es.png' },
-  { code: 'HI', googleCode: 'hi', name: 'हिन्दी / Hindi', flag: 'https://flagcdn.com/w40/in.png' },
+  { code: 'EN', googleCode: 'en', name: 'English', flag: 'https://flagcdn.com/w40/us.webp' },
+  { code: 'DE', googleCode: 'de', name: 'Deutsch', flag: 'https://flagcdn.com/w40/de.webp' },
+  { code: 'FR', googleCode: 'fr', name: 'Français', flag: 'https://flagcdn.com/w40/fr.webp' },
+  { code: 'ES', googleCode: 'es', name: 'Español', flag: 'https://flagcdn.com/w40/es.webp' },
+  { code: 'HI', googleCode: 'hi', name: 'हिन्दी / Hindi', flag: 'https://flagcdn.com/w40/in.webp' },
 ];
 
 // No hardcoded dictionary — Google Translate handles all translations on the DOM.

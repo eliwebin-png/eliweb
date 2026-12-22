@@ -7,6 +7,7 @@ import HeaderNav from '@/components/HeaderNav';
 import BlogHeroSection from '@/components/BlogHeroSection';
 import SiteFooter from '@/components/SiteFooter';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
+import { toWebpUrl } from '@/lib/image-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,7 +38,7 @@ export default async function BlogPage() {
       category: 'Software Architecture',
       readTime: '6 min read',
       date: 'September 18, 2026',
-      imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80&fm=webp',
       author: 'Elena Rostova',
       featured: true,
     },
@@ -50,7 +51,7 @@ export default async function BlogPage() {
       category: 'Design & UI/UX',
       readTime: '4 min read',
       date: 'September 12, 2026',
-      imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80&fm=webp',
       author: 'Marcus Vance',
       featured: false,
     },
@@ -63,7 +64,7 @@ export default async function BlogPage() {
       category: 'Video & Content',
       readTime: '5 min read',
       date: 'August 28, 2026',
-      imageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80&fm=webp',
       author: 'David Chen',
       featured: false,
     },
@@ -76,7 +77,7 @@ export default async function BlogPage() {
       category: 'Database Engineering',
       readTime: '7 min read',
       date: 'August 15, 2026',
-      imageUrl: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80&fm=webp',
       author: 'Kavita Sharma',
       featured: false,
     },
@@ -105,7 +106,7 @@ export default async function BlogPage() {
               day: 'numeric',
               year: 'numeric',
             }),
-            imageUrl: p.coverImageUrl || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+            imageUrl: toWebpUrl(p.coverImageUrl || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80&fm=webp'),
             author: meta.author,
             featured: idx === 0,
           };

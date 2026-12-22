@@ -10,7 +10,7 @@ const platforms = [
     logo: (
       <div className="tav-trustpilot-logo">
         <Image
-          src="/trustpilot-star.png"
+          src="/trustpilot-star.webp"
           alt="Trustpilot Star"
           width={48}
           height={48}
@@ -42,7 +42,7 @@ const platforms = [
     name: 'Google Reviews',
     logo: (
       <Image
-        src="/google-rate.png"
+        src="/google-rate.webp"
         alt="Google Reviews"
         width={180}
         height={48}
@@ -57,7 +57,7 @@ const platforms = [
     name: 'Clutch',
     logo: (
       <Image
-        src="/clutch.svg"
+        src="/clutch.webp"
         alt="Clutch"
         width={120}
         height={40}
@@ -133,7 +133,7 @@ export default function TrustAndVerification() {
             <div className="tav-gov-item">
               <div className="tav-gov-logo-box">
                 <Image
-                  src="/pngwing_com.avif"
+                  src="/pngwing_com.webp"
                   alt="Make in India"
                   width={130}
                   height={85}
@@ -150,7 +150,7 @@ export default function TrustAndVerification() {
             <div className="tav-gov-item">
               <div className="tav-gov-logo-box">
                 <Image
-                  src="/msme.png"
+                  src="/msme.webp"
                   alt="MSME Registration"
                   width={110}
                   height={85}
@@ -170,7 +170,7 @@ export default function TrustAndVerification() {
             <div className="tav-gov-item">
               <div className="tav-gov-logo-box">
                 <Image
-                  src="/mca-india.jpg"
+                  src="/mca-india.webp"
                   alt="Ministry of Corporate Affairs - Government of India"
                   width={170}
                   height={85}
@@ -191,7 +191,7 @@ export default function TrustAndVerification() {
             <div className="tav-gov-item">
               <div className="tav-gov-logo-box">
                 <Image
-                  src="/dpiit-startupindia.png"
+                  src="/dpiit-startupindia.webp"
                   alt="DPIIT #startupindia"
                   width={180}
                   height={80}

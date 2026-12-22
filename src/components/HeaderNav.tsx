@@ -38,7 +38,7 @@ export default function HeaderNav({ onOpenModal, alwaysVisible = false }: Header
         <Link href="/" className="hero-nav-logo-standalone" aria-label="EliWeb Home">
           <div style={{ position: 'relative', width: 52, height: 52 }}>
             <Image
-              src="/eliweb-logo.png"
+              src="/eliweb-logo.webp"
               alt="EliWeb Logo"
               fill
               sizes="52px"

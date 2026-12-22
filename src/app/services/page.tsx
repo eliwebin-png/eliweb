@@ -11,6 +11,7 @@ import DigitalEcosystemShowcase from '@/components/DigitalEcosystemShowcase';
 import ServicesHeroSection from '@/components/ServicesHeroSection';
 import TechnologyTicker from '@/components/TechnologyTicker';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
+import { toWebpUrl } from '@/lib/image-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +29,7 @@ const fallbackServices = [
       'We build powerful, scalable digital products — from modern web applications to complex enterprise cloud architectures.',
     category: 'Software',
     imageUrl:
-      'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80&fm=webp',
     tags: ['Web Development', 'App Development', 'Next.js', 'APIs'],
     items: ['Modern Web Applications (Next.js & React)', 'Cross-Platform Mobile Apps (iOS & Android)', 'High-Performance APIs', 'Cloud Scalability'],
     steps: ['Discovery', 'Design', 'Develop', 'Launch'],
@@ -41,7 +42,7 @@ const fallbackServices = [
       'Grow your brand online with data-driven strategies that get real results. We manage your entire digital presence — from social media to search visibility.',
     category: 'Marketing',
     imageUrl:
-      'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80&fm=webp',
     tags: ['Social Media', 'Brand Building', 'Paid Ads', 'SEO'],
     items: ['Social Media Management', 'Paid Ads & Meta Marketing', 'Technical SEO', 'Conversion Optimization'],
     steps: ['Audit', 'Strategy', 'Execute', 'Report'],
@@ -54,7 +55,7 @@ const fallbackServices = [
       'High-retention commercial video production, brand architecture, and interactive design systems built to turn audiences into evangelists.',
     category: 'Creative',
     imageUrl:
-      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80&fm=webp',
     tags: ['Brand Video', 'Storytelling', 'Commercials'],
     items: ['Commercial Video Production', 'Motion Graphics', 'Brand Identity Systems'],
     steps: ['Scripting', 'Production', 'Editing', 'Mastering'],
@@ -67,7 +68,7 @@ const fallbackServices = [
       'Human-centered interfaces, intuitive interactive prototyping, and design systems built for friction-free digital experiences.',
     category: 'Design',
     imageUrl:
-      'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=80&fm=webp',
     tags: ['UI/UX', 'Figma', 'Design Systems', 'Prototyping'],
     items: ['Design Systems & UI Kits', 'Interface Prototyping', 'User Research & Wireframing'],
     steps: ['Research', 'Wireframe', 'Visual Design', 'Handoff'],
@@ -80,7 +81,7 @@ const fallbackServices = [
       'Resilient microservices, automated CI/CD pipelines, and high-availability architecture engineered for 99.99% uptime.',
     category: 'Architecture',
     imageUrl:
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80&fm=webp',
     tags: ['AWS', 'Docker', 'Kubernetes', 'CI/CD'],
     items: ['Cloud Migration & Setup', 'DevOps Automation', 'Security & Infrastructure Audits'],
     steps: ['Architecture Review', 'Setup', 'Deploy', 'Monitor'],
@@ -211,12 +212,12 @@ export default async function ServicesPage() {
                       <div className="service-detail-visual">
                         <div className="service-img-frame">
                           <Image
-                            src={service.imageUrl}
+                            src={toWebpUrl(service.imageUrl)}
                             alt={service.title}
                             width={640}
                             height={460}
                             className="service-img"
-                            unoptimized
+                            unoptimized={service.imageUrl.includes('/_next/image')}
                           />
                         </div>
 

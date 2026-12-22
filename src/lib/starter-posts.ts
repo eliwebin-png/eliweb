@@ -22,7 +22,7 @@ Key architectural takeaways:
 1. Stream server components to eliminate client-side JavaScript waterfalls.
 2. Utilize connection pooling at the edge to prevent database saturation.
 3. Cache warm data paths with automated background revalidation (ISR).`,
-    coverImageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+    coverImageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80&fm=webp',
     published: true,
   },
   {
@@ -34,7 +34,7 @@ Key architectural takeaways:
 Editorial web design reclaims individuality. By pairing bespoke serif typography with atmospheric background gradients and fluid layouts, digital atelier experiences create memorable impressions that elevate customer perception and establish market authority.
 
 Bespoke typography combined with deliberate whitespace communicates quality far more effectively than standardized template blocks.`,
-    coverImageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+    coverImageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80&fm=webp',
     published: true,
   },
   {
@@ -46,7 +46,7 @@ Bespoke typography combined with deliberate whitespace communicates quality far 
 By structuring high-retention video arcs around problem identification, structural resolution, and measurable outcomes, brand videos become self-sustaining acquisition engines across organic search and paid campaigns.
 
 When viewers see the craftsmanship behind your digital platform through cinematic video, confidence converts directly into enterprise revenue.`,
-    coverImageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
+    coverImageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80&fm=webp',
     published: true,
   },
   {
@@ -58,7 +58,7 @@ When viewers see the craftsmanship behind your digital platform through cinemati
 Prisma ORM bridges type-safe developer ergonomics with robust connection lifecycle control. In this deep dive, we explore zero-downtime migration strategies, automated index tuning, and connection pool topologies engineered for serverless compute runtimes like AWS Lambda and Neon Serverless PostgreSQL.
 
 Always structure migrations to add nullable columns first, deploy code, and backfill data before applying strict constraints.`,
-    coverImageUrl: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80',
+    coverImageUrl: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80&fm=webp',
     published: true,
   },
 ];

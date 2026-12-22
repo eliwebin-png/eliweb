@@ -8,6 +8,7 @@ import SubpageVideoHero from '@/components/SubpageVideoHero';
 import DigitalServicesSection from '@/components/DigitalServicesSection';
 import TrustAndVerification from '@/components/TrustAndVerification';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
+import { toWebpUrl } from '@/lib/image-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -155,7 +156,7 @@ export default async function AboutPage() {
               <div className="story-media">
                 <div className="story-img-card">
                   <Image
-                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80&fm=webp"
                     alt="EliWeb Studio"
                     width={600}
                     height={700}
@@ -187,12 +188,11 @@ export default async function AboutPage() {
                 <div key={m.id} className="team-card">
                   <div className="team-img-wrapper">
                     <Image
-                      src={m.imageUrl || 'https://i.pinimg.com/1200x/e2/b7/ff/e2b7ffc36abbaea0f0a1d5dba1a5ed74.jpg'}
+                      src={toWebpUrl(m.imageUrl || 'https://i.pinimg.com/1200x/e2/b7/ff/e2b7ffc36abbaea0f0a1d5dba1a5ed74.jpg')}
                       alt={m.name}
                       width={400}
                       height={460}
                       className="team-photo"
-                      unoptimized
                     />
                   </div>
                   <div className="team-info">

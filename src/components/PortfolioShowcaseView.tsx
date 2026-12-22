@@ -2,6 +2,8 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { toWebpUrl } from '@/lib/image-url';
 
 type CategoryFilter = 'All' | 'Websites' | 'Branding' | 'Applications' | 'Marketing';
 
@@ -293,7 +295,7 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
           description: p.description,
           bgColor: palette[idx % palette.length],
           mockupType: 'browser-window' as const,
-          primaryImg: p.imageUrl,
+          primaryImg: toWebpUrl(p.imageUrl),
         };
       });
     }
@@ -318,11 +320,12 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
       case 'photo-hero':
         return (
           <div className="ps-mockup-photo-box">
-            <img
-              src={project.primaryImg}
+            <Image
+              src={toWebpUrl(project.primaryImg)}
               alt={project.title}
+              width={900}
+              height={600}
               className="ps-photo-img"
-              loading="lazy"
             />
           </div>
         );
@@ -333,22 +336,24 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
             {/* Tablet Mockup */}
             <div className="ps-device-tablet">
               <div className="ps-device-tablet-notch" />
-              <img
-                src={project.primaryImg}
+              <Image
+                src={toWebpUrl(project.primaryImg)}
                 alt={project.title}
+                width={900}
+                height={600}
                 className="ps-device-img"
-                loading="lazy"
               />
             </div>
             {/* Phone Mockup overlapping on right */}
             {project.secondaryImg && (
               <div className="ps-device-phone">
                 <div className="ps-device-phone-notch" />
-                <img
-                  src={project.secondaryImg}
+                <Image
+                  src={toWebpUrl(project.secondaryImg)}
                   alt={`${project.title} Mobile`}
+                  width={600}
+                  height={900}
                   className="ps-device-img"
-                  loading="lazy"
                 />
               </div>
             )}
@@ -360,21 +365,23 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
           <div className="ps-mockup-mobile-pair">
             <div className="ps-device-phone-lead">
               <div className="ps-device-phone-notch" />
-              <img
-                src={project.primaryImg}
+              <Image
+                src={toWebpUrl(project.primaryImg)}
                 alt={project.title}
+                width={600}
+                height={900}
                 className="ps-device-img"
-                loading="lazy"
               />
             </div>
             {project.secondaryImg && (
               <div className="ps-device-phone-secondary">
                 <div className="ps-device-phone-notch" />
-                <img
-                  src={project.secondaryImg}
+                <Image
+                  src={toWebpUrl(project.secondaryImg)}
                   alt={`${project.title} Second Screen`}
+                  width={600}
+                  height={900}
                   className="ps-device-img"
-                  loading="lazy"
                 />
               </div>
             )}
@@ -390,11 +397,12 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
                 <span className="ps-dot ps-dot-yellow" />
                 <span className="ps-dot ps-dot-green" />
               </div>
-              <img
-                src={project.primaryImg}
+              <Image
+                src={toWebpUrl(project.primaryImg)}
                 alt={project.title}
+                width={900}
+                height={600}
                 className="ps-browser-img"
-                loading="lazy"
               />
             </div>
             {project.secondaryImg && (
@@ -404,11 +412,12 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
                   <span className="ps-dot ps-dot-yellow" />
                   <span className="ps-dot ps-dot-green" />
                 </div>
-                <img
-                  src={project.secondaryImg}
+                <Image
+                  src={toWebpUrl(project.secondaryImg)}
                   alt={`${project.title} Secondary`}
+                  width={600}
+                  height={450}
                   className="ps-browser-img"
-                  loading="lazy"
                 />
               </div>
             )}
@@ -424,11 +433,12 @@ export default function PortfolioShowcaseView({ projects }: PortfolioShowcaseVie
               <span className="ps-dot ps-dot-yellow" />
               <span className="ps-dot ps-dot-green" />
             </div>
-            <img
-              src={project.primaryImg}
+            <Image
+              src={toWebpUrl(project.primaryImg)}
               alt={project.title}
+              width={900}
+              height={600}
               className="ps-browser-img"
-              loading="lazy"
             />
           </div>
         );

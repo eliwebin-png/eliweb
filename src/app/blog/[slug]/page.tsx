@@ -7,6 +7,7 @@ import { dbQuery } from '@/lib/db';
 import HeaderNav from '@/components/HeaderNav';
 import SiteFooter from '@/components/SiteFooter';
 import { getSiteUrl, getAbsoluteOgImageUrl } from '@/lib/seo';
+import { toWebpUrl } from '@/lib/image-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -73,7 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 At EliWeb, we optimize every layer of the technology stack: from Next.js server components streaming HTML directly from the edge, to Neon Serverless PostgreSQL instances with pooled transaction caching.
 
 By decoupling data hydration from client-side bundle execution, applications render within single-digit milliseconds globally. Combined with intelligent revalidation and automated static fallbacks, your platform stays resilient even during multi-region traffic spikes.`,
-        coverImageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+        coverImageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80&fm=webp',
         createdAt: new Date('2026-09-18'),
       },
       'editorial-web-design': {
@@ -82,7 +83,7 @@ By decoupling data hydration from client-side bundle execution, applications ren
         content: `Every brand wants to stand out, yet most commercial websites today look identical. Generic CSS component kits have democratized web development at the cost of brand identity.
 
 Editorial web design reclaims individuality. By pairing bespoke serif typography with atmospheric background gradients and fluid layouts, digital atelier experiences create memorable impressions that elevate customer perception and establish market authority.`,
-        coverImageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
+        coverImageUrl: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80&fm=webp',
         createdAt: new Date('2026-09-12'),
       },
       'psychology-of-video-conversion': {
@@ -91,7 +92,7 @@ Editorial web design reclaims individuality. By pairing bespoke serif typography
         content: `Visual storytelling is the most potent conversion medium available today. A compelling 60-second video conveys technical architecture, executive ethos, and customer trust faster than pages of technical documentation.
 
 By structuring high-retention video arcs around problem identification, structural resolution, and measurable outcomes, brand videos become self-sustaining acquisition engines across organic search and paid campaigns.`,
-        coverImageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
+        coverImageUrl: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80&fm=webp',
         createdAt: new Date('2026-08-28'),
       },
     };
@@ -189,7 +190,7 @@ By structuring high-retention video arcs around problem identification, structur
           {article.coverImageUrl && (
             <div style={styles.coverWrapper}>
               <Image
-                src={article.coverImageUrl}
+                src={toWebpUrl(article.coverImageUrl)}
                 alt={article.title}
                 width={1200}
                 height={640}

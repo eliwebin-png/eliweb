@@ -7,6 +7,7 @@ import SingleRecordHero from '@/components/admin/SingleRecordHero';
 import ModelTable from '@/components/admin/ModelTable';
 import ModelFormModal from '@/components/admin/ModelFormModal';
 import { modelConfigsMap } from '@/lib/admin/fields';
+import { uploadAdminFile } from '@/lib/admin/uploadFile';
 
 type ActiveTab = 'hero' | 'clients' | 'stats' | 'services' | 'projects' | 'faqs' | 'instagram';
 
@@ -32,14 +33,14 @@ export default function AdminHomePageEditor() {
 
   // Our Clients section state
   const [clientsList, setClientsList] = useState<ClientItemState[]>([
-    { id: '1', name: 'College of Education Aligarh', logoUrl: '/clients/college-of-education.png', website: '' },
-    { id: '2', name: 'Bihar Fashion Science Institute', logoUrl: '/clients/bfs-institute.png', website: '' },
-    { id: '3', name: 'Phular IVF', logoUrl: '/clients/phular-ivf.png', website: '' },
-    { id: '4', name: 'Udayani Hospital', logoUrl: '/clients/udayani-hospital.png', website: '' },
-    { id: '5', name: 'TVS Motor', logoUrl: '/clients/tvs-motor.png', website: 'https://www.tvsmotor.com' },
-    { id: '6', name: 'Shaktisudha Gorgonnut', logoUrl: '/clients/shaktisudha.png', website: '' },
-    { id: '7', name: 'Gaharwar Global', logoUrl: '/clients/gaharwar-global.png', website: '' },
-    { id: '8', name: 'Gidhaur Central School', logoUrl: '/clients/gidhaur-central-school.jpg', website: '' },
+    { id: '1', name: 'College of Education Aligarh', logoUrl: '/clients/college-of-education.webp', website: '' },
+    { id: '2', name: 'Bihar Fashion Science Institute', logoUrl: '/clients/bfs-institute.webp', website: '' },
+    { id: '3', name: 'Phular IVF', logoUrl: '/clients/phular-ivf.webp', website: '' },
+    { id: '4', name: 'Udayani Hospital', logoUrl: '/clients/udayani-hospital.webp', website: '' },
+    { id: '5', name: 'TVS Motor', logoUrl: '/clients/tvs-motor.webp', website: 'https://www.tvsmotor.com' },
+    { id: '6', name: 'Shaktisudha Gorgonnut', logoUrl: '/clients/shaktisudha.webp', website: '' },
+    { id: '7', name: 'Gaharwar Global', logoUrl: '/clients/gaharwar-global.webp', website: '' },
+    { id: '8', name: 'Gidhaur Central School', logoUrl: '/clients/gidhaur-central-school.webp', website: '' },
   ]);
   const [clientsBadge, setClientsBadge] = useState('Trusted by Leading Organizations');
   const [clientsTitlePrefix, setClientsTitlePrefix] = useState('Our');
@@ -307,20 +308,8 @@ export default function AdminHomePageEditor() {
   const handleClientLogoUpload = async (index: number, file: File) => {
     setUploadingClientLogoIdx(index);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Upload failed');
-      }
-
-      handleUpdateClient(index, 'logoUrl', data.url);
+      const uploadedUrl = await uploadAdminFile(file);
+      handleUpdateClient(index, 'logoUrl', uploadedUrl);
       showToast('Client logo uploaded successfully!', 'success');
     } catch (err: any) {
       showToast(err.message || 'Logo upload failed', 'error');
@@ -418,20 +407,8 @@ export default function AdminHomePageEditor() {
   const handleImageUpload = async (index: number, file: File) => {
     setUploadingIdx(index);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Upload failed');
-      }
-
-      handleUpdateInstaPost(index, 'imageUrl', data.url);
+      const uploadedUrl = await uploadAdminFile(file);
+      handleUpdateInstaPost(index, 'imageUrl', uploadedUrl);
       showToast('Image uploaded! Black bars removed for this post.', 'success');
     } catch (err: any) {
       showToast(err.message || 'Image upload failed', 'error');
@@ -443,20 +420,8 @@ export default function AdminHomePageEditor() {
   const handleVideoUpload = async (index: number, file: File) => {
     setUploadingVideoIdx(index);
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Video upload failed');
-      }
-
-      handleUpdateInstaPost(index, 'videoUrl', data.url);
+      const uploadedUrl = await uploadAdminFile(file);
+      handleUpdateInstaPost(index, 'videoUrl', uploadedUrl);
       showToast('Video uploaded! In-browser video reel active.', 'success');
     } catch (err: any) {
       showToast(err.message || 'Video upload failed', 'error');
@@ -842,6 +807,7 @@ export default function AdminHomePageEditor() {
                             onChange={(e) => {
                               const file = e.target.files?.[0];
                               if (file) handleClientLogoUpload(index, file);
+                              e.target.value = '';
                             }}
                           />
                         </label>
@@ -1113,6 +1079,7 @@ export default function AdminHomePageEditor() {
                             onChange={(e) => {
                               const file = e.target.files?.[0];
                               if (file) handleImageUpload(index, file);
+                              e.target.value = '';
                             }}
                           />
                         </label>
@@ -1149,6 +1116,7 @@ export default function AdminHomePageEditor() {
                             onChange={(e) => {
                               const file = e.target.files?.[0];
                               if (file) handleVideoUpload(index, file);
+                              e.target.value = '';
                             }}
                           />
                         </label>

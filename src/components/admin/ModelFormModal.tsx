@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { FieldConfig } from '@/lib/admin/fields';
+import { uploadAdminFile } from '@/lib/admin/uploadFile';
 import RepeaterInput from './RepeaterInput';
 
 interface ModelFormModalProps {
@@ -25,6 +26,8 @@ export default function ModelFormModal({
 }: ModelFormModalProps) {
   const [formData, setFormData] = useState<Record<string, unknown>>({});
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [uploadingField, setUploadingField] = useState<string | null>(null);
+  const [uploadErrors, setUploadErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (initialData) {
@@ -40,6 +43,8 @@ export default function ModelFormModal({
       setFormData(defaults);
     }
     setFieldErrors({});
+    setUploadingField(null);
+    setUploadErrors({});
   }, [initialData, fields, isOpen]);
 
   if (!isOpen) return null;
@@ -155,42 +160,53 @@ export default function ModelFormModal({
                 );
               }
 
+              const settingKey = typeof formData.key === 'string' ? formData.key.toLowerCase() : '';
+              const isSiteSettingImageValue =
+                f.name === 'value' &&
+                /(image|avatar|logo|photo|cover|icon|thumbnail|banner)/.test(settingKey);
+
               const isImageField =
-                f.name.toLowerCase().includes('url') &&
-                (f.name.toLowerCase().includes('image') ||
-                  f.name.toLowerCase().includes('avatar') ||
-                  f.name.toLowerCase().includes('logo') ||
-                  f.name.toLowerCase().includes('photo') ||
-                  f.name.toLowerCase().includes('cover'));
+                isSiteSettingImageValue ||
+                (f.name.toLowerCase().includes('url') &&
+                  (f.name.toLowerCase().includes('image') ||
+                    f.name.toLowerCase().includes('avatar') ||
+                    f.name.toLowerCase().includes('logo') ||
+                    f.name.toLowerCase().includes('photo') ||
+                    f.name.toLowerCase().includes('cover')));
 
               if (isImageField) {
                 const strVal = typeof val === 'string' ? val : '';
+                const isUploading = uploadingField === f.name;
+                const uploadErr = uploadErrors[f.name];
                 return (
                   <div key={f.name} style={styles.fieldGroup}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <label style={styles.label}>{f.label}</label>
-                      <label style={styles.uploadTriggerLabel}>
-                        📁 Choose Image File
+                      <label style={{ ...styles.uploadTriggerLabel, opacity: isUploading ? 0.65 : 1 }}>
+                        {isUploading ? '⏳ Uploading...' : '📁 Choose Image File'}
                         <input
                           type="file"
                           accept="image/*"
+                          disabled={isUploading}
                           style={{ display: 'none' }}
                           onChange={async (e) => {
                             const file = e.target.files?.[0];
                             if (!file) return;
-                            const fd = new FormData();
-                            fd.append('file', file);
+                            setUploadingField(f.name);
+                            setUploadErrors((prev) => {
+                              const next = { ...prev };
+                              delete next[f.name];
+                              return next;
+                            });
                             try {
-                              const res = await fetch('/api/upload', {
-                                method: 'POST',
-                                body: fd,
-                              });
-                              if (res.ok) {
-                                const data = await res.json();
-                                handleChange(f.name, data.url);
-                              }
-                            } catch (err) {
-                              console.error('Upload failed', err);
+                              const uploadedUrl = await uploadAdminFile(file);
+                              handleChange(f.name, uploadedUrl);
+                            } catch (err: unknown) {
+                              const message = err instanceof Error ? err.message : 'Failed to upload image';
+                              setUploadErrors((prev) => ({ ...prev, [f.name]: message }));
+                            } finally {
+                              setUploadingField(null);
+                              e.target.value = '';
                             }
                           }}
                         />
@@ -203,6 +219,7 @@ export default function ModelFormModal({
                       placeholder={f.placeholder || 'Paste any image link (https://... or /uploads/...)'}
                       style={styles.input}
                     />
+                    {uploadErr && <span style={styles.errorText}>{uploadErr}</span>}
                     {error && <span style={styles.errorText}>{error}</span>}
 
                     {/* Live Image Preview Thumbnail */}

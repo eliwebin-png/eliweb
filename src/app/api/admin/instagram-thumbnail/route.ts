@@ -95,26 +95,48 @@ export async function POST(request: Request) {
       }, { status: 404 });
     }
 
-    // Download the image and save to public/uploads
+    // Download the image and convert to WebP
     const imgRes = await fetch(remoteImgUrl);
     if (!imgRes.ok) {
       return NextResponse.json({ error: 'Failed to download Instagram thumbnail' }, { status: 502 });
     }
 
     const arrayBuffer = await imgRes.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
+    const rawBuffer = Buffer.from(arrayBuffer);
 
-    const filename = `insta-${shortcode}.webp`;
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-    const filepath = path.join(uploadDir, filename);
+    let outputBuffer: Buffer = rawBuffer;
+    let outputMime = imgRes.headers.get('content-type') || 'image/jpeg';
+    try {
+      const sharp = (await import('sharp')).default;
+      outputBuffer = await sharp(rawBuffer)
+        .rotate()
+        .resize({ width: 1080, height: 1350, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 80, effort: 5 })
+        .toBuffer();
+      outputMime = 'image/webp';
+    } catch {
+      // Fallback to raw buffer
+    }
 
-    await mkdir(uploadDir, { recursive: true });
-    await writeFile(filepath, buffer);
+    let imageUrl = '';
+    if (process.env.VERCEL === '1') {
+      imageUrl = `data:${outputMime};base64,${outputBuffer.toString('base64')}`;
+    } else {
+      try {
+        const filename = `insta-${shortcode}.webp`;
+        const uploadDir = path.join(process.cwd(), 'public', 'uploads');
+        const filepath = path.join(uploadDir, filename);
+        await mkdir(uploadDir, { recursive: true });
+        await writeFile(filepath, outputBuffer);
+        imageUrl = `/uploads/${filename}`;
+      } catch {
+        imageUrl = `data:${outputMime};base64,${outputBuffer.toString('base64')}`;
+      }
+    }
 
-    const publicUrl = `/uploads/${filename}`;
     return NextResponse.json({
       success: true,
-      imageUrl: publicUrl,
+      imageUrl,
       shortcode,
       duration: duration || '0:45',
       caption,

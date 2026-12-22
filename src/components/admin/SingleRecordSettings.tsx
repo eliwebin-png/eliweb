@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useToast } from './ToastContext';
+import { uploadAdminFile } from '@/lib/admin/uploadFile';
 
 interface SettingRow {
   id?: string;
@@ -12,6 +13,7 @@ interface SettingRow {
 const KNOWN_SETTINGS = [
   { key: 'brand_tagline', label: 'Brand Tagline', group: 'general', type: 'textarea' },
   { key: 'copyright_year', label: 'Copyright Year', group: 'general', type: 'text' },
+  { key: 'og_image', label: 'Social Share / OG Preview Image', group: 'general', type: 'image' },
   { key: 'hello_email', label: 'Public Contact Email', group: 'contact', type: 'text' },
   { key: 'email', label: 'Secondary / Internal Email', group: 'contact', type: 'text' },
   { key: 'phone', label: 'Phone Number', group: 'contact', type: 'text' },
@@ -31,7 +33,21 @@ export default function SingleRecordSettings() {
   const [newVal, setNewVal] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'general' | 'contact' | 'social' | 'custom'>('general');
+
+  const handleImageUpload = async (key: string, file: File) => {
+    setUploadingKey(key);
+    try {
+      const uploadedUrl = await uploadAdminFile(file);
+      handleValueChange(key, uploadedUrl);
+      showToast(`Image uploaded for "${key}"! Click Save All Settings to apply.`, 'success');
+    } catch (err: unknown) {
+      showToast(err instanceof Error ? err.message : 'Image upload failed', 'error');
+    } finally {
+      setUploadingKey(null);
+    }
+  };
 
   useEffect(() => {
     fetchSettings();
@@ -217,9 +233,28 @@ export default function SingleRecordSettings() {
           <div style={styles.grid}>
             {currentSettings.map((s) => {
               const val = settingsMap[s.key]?.value || '';
+              const isUploading = uploadingKey === s.key;
               return (
-                <div key={s.key} style={s.type === 'textarea' ? styles.fieldFull : styles.fieldHalf}>
-                  <label style={styles.label}>{s.label}</label>
+                <div key={s.key} style={s.type === 'textarea' || s.type === 'image' ? styles.fieldFull : styles.fieldHalf}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <label style={styles.label}>{s.label}</label>
+                    {s.type === 'image' && (
+                      <label style={styles.uploadBtnLabel}>
+                        {isUploading ? '⏳ Uploading...' : '📁 Choose Image File'}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          disabled={isUploading}
+                          style={{ display: 'none' }}
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) void handleImageUpload(s.key, file);
+                            e.target.value = '';
+                          }}
+                        />
+                      </label>
+                    )}
+                  </div>
                   <span style={styles.keyTag}>key: {s.key}</span>
                   {s.type === 'textarea' ? (
                     <textarea
@@ -233,8 +268,16 @@ export default function SingleRecordSettings() {
                       type="text"
                       value={val}
                       onChange={(e) => handleValueChange(s.key, e.target.value)}
+                      placeholder={s.type === 'image' ? 'Paste URL (/og-image.webp) or choose image file...' : undefined}
                       style={styles.input}
                     />
+                  )}
+                  {s.type === 'image' && val && (
+                    <div style={styles.imagePreviewRow}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={val} alt={s.label} style={styles.imagePreviewImg} />
+                      <span style={{ fontSize: '0.75rem', color: '#888' }}>Preview</span>
+                    </div>
                   )}
                 </div>
               );
@@ -270,26 +313,46 @@ export default function SingleRecordSettings() {
               <p style={{ color: '#777', fontSize: '0.85rem' }}>No custom variables defined yet.</p>
             ) : (
               <div style={styles.customList}>
-                {customKeys.map((k) => (
-                  <div key={k} style={styles.customRow}>
-                    <div style={{ minWidth: '180px' }}>
-                      <strong style={{ color: '#fff', fontSize: '0.85rem' }}>{k}</strong>
+                {customKeys.map((k) => {
+                  const isImageKey = /(image|avatar|logo|photo|cover|icon|thumbnail|banner)/.test(k);
+                  const isUploading = uploadingKey === k;
+                  return (
+                    <div key={k} style={styles.customRow}>
+                      <div style={{ minWidth: '180px' }}>
+                        <strong style={{ color: '#fff', fontSize: '0.85rem' }}>{k}</strong>
+                      </div>
+                      <input
+                        type="text"
+                        value={settingsMap[k]?.value || ''}
+                        onChange={(e) => handleValueChange(k, e.target.value)}
+                        style={{ ...styles.input, flex: 1 }}
+                      />
+                      {isImageKey && (
+                        <label style={styles.uploadBtnLabel}>
+                          {isUploading ? '⏳...' : '📁 Upload'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={isUploading}
+                            style={{ display: 'none' }}
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) void handleImageUpload(k, file);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteCustom(k)}
+                        style={styles.deleteCustomBtn}
+                      >
+                        Delete
+                      </button>
                     </div>
-                    <input
-                      type="text"
-                      value={settingsMap[k]?.value || ''}
-                      onChange={(e) => handleValueChange(k, e.target.value)}
-                      style={styles.input}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteCustom(k)}
-                      style={styles.deleteCustomBtn}
-                    >
-                      Delete
-                    </button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -469,6 +532,32 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '48px',
     textAlign: 'center',
     color: '#888',
+  },
+  uploadBtnLabel: {
+    fontSize: '0.75rem',
+    color: '#00C2CB',
+    cursor: 'pointer',
+    background: 'rgba(0,194,203,0.1)',
+    padding: '4px 10px',
+    borderRadius: '6px',
+    fontWeight: 600,
+    whiteSpace: 'nowrap',
+  },
+  imagePreviewRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    marginTop: '6px',
+    background: '#161616',
+    padding: '6px 10px',
+    borderRadius: '6px',
+    border: '1px solid #262626',
+  },
+  imagePreviewImg: {
+    width: '64px',
+    height: '40px',
+    objectFit: 'cover',
+    borderRadius: '4px',
   },
 };
 

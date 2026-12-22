@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
+import { toWebpUrl } from '@/lib/image-url';
 
 export interface ClientItem {
   id: string;
@@ -14,49 +15,49 @@ export const DEFAULT_CLIENTS: ClientItem[] = [
   {
     id: 'client-college-education',
     name: 'College of Education Aligarh',
-    logoUrl: '/clients/college-of-education.png',
+    logoUrl: '/clients/college-of-education.webp',
     website: '',
   },
   {
     id: 'client-bfs',
     name: 'Bihar Fashion Science Institute',
-    logoUrl: '/clients/bfs-institute.png',
+    logoUrl: '/clients/bfs-institute.webp',
     website: '',
   },
   {
     id: 'client-phular',
     name: 'Phular IVF',
-    logoUrl: '/clients/phular-ivf.png',
+    logoUrl: '/clients/phular-ivf.webp',
     website: '',
   },
   {
     id: 'client-udayani',
     name: 'Udayani Hospital',
-    logoUrl: '/clients/udayani-hospital.png',
+    logoUrl: '/clients/udayani-hospital.webp',
     website: '',
   },
   {
     id: 'client-tvs',
     name: 'TVS Motor',
-    logoUrl: '/clients/tvs-motor.png',
+    logoUrl: '/clients/tvs-motor.webp',
     website: 'https://www.tvsmotor.com',
   },
   {
     id: 'client-shaktisudha',
     name: 'Shaktisudha Gorgonnut',
-    logoUrl: '/clients/shaktisudha.png',
+    logoUrl: '/clients/shaktisudha.webp',
     website: '',
   },
   {
     id: 'client-gaharwar',
     name: 'Gaharwar Global',
-    logoUrl: '/clients/gaharwar-global.png',
+    logoUrl: '/clients/gaharwar-global.webp',
     website: '',
   },
   {
     id: 'client-gidhaur',
     name: 'Gidhaur Central School',
-    logoUrl: '/clients/gidhaur-central-school.jpg',
+    logoUrl: '/clients/gidhaur-central-school.webp',
     website: '',
   },
 ];
@@ -186,7 +187,7 @@ export default function PreviousClientsSection({
               const cardContent = (
                 <div className="client-white-card-inner">
                   <Image
-                    src={client.logoUrl || '/eliweb-logo.png'}
+                    src={toWebpUrl(client.logoUrl, '/eliweb-logo.webp')}
                     alt={client.name || 'Client Logo'}
                     width={130}
                     height={100}

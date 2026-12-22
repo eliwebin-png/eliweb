@@ -63,7 +63,7 @@ export default function SiteFooter({
             <div className="footer-brand-logo">
               <div style={{ position: 'relative', width: 38, height: 38 }}>
                 <Image
-                  src="/eliweb-logo.png"
+                  src="/eliweb-logo.webp"
                   alt="EliWeb Logo"
                   fill
                   sizes="38px"

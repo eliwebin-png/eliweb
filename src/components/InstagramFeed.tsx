@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
+import { toWebpUrl } from '@/lib/image-url';
 
 export interface InstagramPostItem {
   id?: string;
@@ -33,7 +35,7 @@ const DEFAULT_REELS: InstagramPostItem[] = [
   {
     id: 'reel-3',
     url: 'https://www.instagram.com/p/Dd9Er4aSopu/',
-    imageUrl: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80&fm=webp',
     videoUrl: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4',
     tag: 'Felt Animation',
     duration: '0:40',
@@ -75,12 +77,14 @@ function ReelCard({ post }: { post: InstagramPostItem }) {
   );
 
   // High quality poster image
-  const posterImage =
+  const posterImage = toWebpUrl(
     post.imageUrl && post.imageUrl.trim().length > 0
       ? post.imageUrl
       : shortcode
         ? `/uploads/insta-${shortcode}.webp`
-        : '/uploads/instagram-reel-cover.webp';
+        : '/uploads/instagram-reel-cover.webp',
+    '/uploads/instagram-reel-cover.webp'
+  );
 
   const instagramUrl =
     post.url || (shortcode ? `https://www.instagram.com/reel/${shortcode}/` : 'https://www.instagram.com/eliweb.in/');
@@ -154,11 +158,12 @@ function ReelCard({ post }: { post: InstagramPostItem }) {
             className="reel-media-layer"
             aria-label={`View ${post.caption || 'Reel'} on Instagram`}
           >
-            <img
+            <Image
               src={posterImage}
               alt={post.caption || 'Instagram Reel'}
+              width={540}
+              height={960}
               className="reel-poster-img"
-              loading="lazy"
             />
           </a>
         )}

@@ -465,7 +465,7 @@ export default function ContactPageView({
 
                 <div className="global-map-image-container">
                   <Image
-                    src="/global-service-map.jpg"
+                    src="/global-service-map.webp"
                     alt="EliWeb Global Reach - Providing Services in USA, UK, and India"
                     width={800}
                     height={600}

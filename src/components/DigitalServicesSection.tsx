@@ -358,7 +358,7 @@ export default function DigitalServicesSection({ onOpenContact, services }: Digi
             {/* Central Developer Girl Image (Preserving proportions & transparency) */}
             <div className="dss-image-frame">
               <Image
-                src="/herogirl.avif"
+                src="/herogirl.webp"
                 alt="Professional Digital Presence Architect & Full-Stack Developer"
                 width={560}
                 height={680}

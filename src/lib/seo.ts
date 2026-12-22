@@ -26,7 +26,7 @@ export function getSiteUrl(): string {
   return FALLBACK_SITE_URL;
 }
 
-export const DEFAULT_OG_IMAGE_PATH = '/og-image.png';
+export const DEFAULT_OG_IMAGE_PATH = '/og-image.webp';
 
 export function getAbsoluteOgImageUrl(imagePath?: string | null): string {
   const siteUrl = getSiteUrl();

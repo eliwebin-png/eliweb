@@ -12,6 +12,7 @@ import LanguageChanger from './LanguageChanger';
 import InstagramFeed from './InstagramFeed';
 import DigitalServicesSection from './DigitalServicesSection';
 import PreviousClientsSection from './PreviousClientsSection';
+import { toWebpUrl } from '@/lib/image-url';
 
 interface HomePageViewProps {
   hero: {
@@ -169,7 +170,7 @@ export default function HomePageView({
           'We build powerful, scalable digital products — from modern web applications to complex enterprise cloud architectures.',
         category: 'Software',
         imageUrl:
-          'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80&fm=webp',
         tags: ['Web Development', 'App Development', 'Next.js'],
         items: ['Web Development', 'App Development', 'APIs'],
         steps: ['Discovery', 'Design', 'Develop', 'Launch'],
@@ -182,7 +183,7 @@ export default function HomePageView({
           'Grow your brand online with data-driven strategies that get real results. We manage your entire digital presence — from social media to search visibility.',
         category: 'Marketing',
         imageUrl:
-          'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80&fm=webp',
         tags: ['Social Media', 'Brand Building', 'Paid Ads', 'SEO'],
         items: ['Social Media Management', 'Paid Ads', 'SEO'],
         steps: ['Audit', 'Strategy', 'Execute', 'Report'],
@@ -195,7 +196,7 @@ export default function HomePageView({
           'High-retention commercial video production, brand architecture, and interactive design systems built to turn audiences into evangelists.',
         category: 'Creative',
         imageUrl:
-          'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80&fm=webp',
         tags: ['Brand Video', 'Storytelling', 'Commercials'],
         items: ['Commercial Video Production', 'Motion Graphics', 'Brand Identity'],
         steps: ['Scripting', 'Production', 'Editing', 'Mastering'],
@@ -208,7 +209,7 @@ export default function HomePageView({
           'Human-centered interfaces, intuitive interactive prototyping, and design systems built for friction-free digital experiences.',
         category: 'Design',
         imageUrl:
-          'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=900&q=80&fm=webp',
         tags: ['UI/UX', 'Figma', 'Design Systems', 'Prototyping'],
         items: ['Design Systems', 'Interface Prototyping', 'User Research'],
         steps: ['Research', 'Wireframe', 'Visual Design', 'Handoff'],
@@ -221,7 +222,7 @@ export default function HomePageView({
           'Resilient microservices, automated CI/CD pipelines, and high-availability architecture engineered for 99.99% uptime.',
         category: 'Architecture',
         imageUrl:
-          'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80&fm=webp',
         tags: ['AWS', 'Docker', 'Kubernetes', 'CI/CD'],
         items: ['Cloud Migration', 'DevOps Automation', 'Security Audits'],
         steps: ['Architecture Review', 'Setup', 'Deploy', 'Monitor'],
@@ -269,7 +270,7 @@ export default function HomePageView({
               <Link href="/" className="hero-nav-logo-standalone" aria-label="EliWeb Home">
                 <div style={{ position: 'relative', width: 54, height: 54 }}>
                   <Image
-                    src="/eliweb-logo.png"
+                    src="/eliweb-logo.webp"
                     alt="EliWeb Logo"
                     fill
                     sizes="54px"
@@ -304,7 +305,7 @@ export default function HomePageView({
             </div>
 
             <div className="hero-dark-canvas">
-              {/* Background Video */}
+              {/* Background Video (Desktop) */}
               <div className="hero-video-bg-container" aria-hidden="true">
                 <video
                   ref={heroVideoRef}
@@ -325,6 +326,15 @@ export default function HomePageView({
                     type="video/mp4"
                   />
                 </video>
+              </div>
+
+              {/* Mobile-only Hero Image (hidden on desktop) */}
+              <div className="hero-mobile-image-bg" aria-hidden="true">
+                <img
+                  src="/hero-mobile-hand.webp"
+                  alt=""
+                  className="hero-mobile-hand-img"
+                />
               </div>
 
               {/* Main Content Area */}
@@ -442,7 +452,7 @@ export default function HomePageView({
                       <div className="hero-review-card" title="Clutch 5.0 Star Rating">
                         <div className="review-card-icon">
                           <Image
-                            src="/clutch-small.png"
+                            src="/clutch-small.webp"
                             alt="Clutch"
                             width={22}
                             height={22}
@@ -667,13 +677,15 @@ export default function HomePageView({
                     aria-label={displayedServices[0].title}
                   >
                     <div className="service-img-layer">
-                      <img
-                        src={displayedServices[0].imageUrl}
+                      <Image
+                        src={toWebpUrl(displayedServices[0].imageUrl)}
                         alt={displayedServices[0].title}
-                        loading="lazy"
+                        width={900}
+                        height={700}
+                        unoptimized={displayedServices[0].imageUrl.includes('/_next/image')}
                         onError={(e) => {
                           e.currentTarget.src =
-                            'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1000&q=80';
+                            'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1000&q=80&fm=webp';
                         }}
                       />
                       <div className="service-img-overlay" />
@@ -720,13 +732,15 @@ export default function HomePageView({
                     aria-label={displayedServices[1].title}
                   >
                     <div className="service-img-layer">
-                      <img
-                        src={displayedServices[1].imageUrl}
+                      <Image
+                        src={toWebpUrl(displayedServices[1].imageUrl)}
                         alt={displayedServices[1].title}
-                        loading="lazy"
+                        width={900}
+                        height={700}
+                        unoptimized={displayedServices[1].imageUrl.includes('/_next/image')}
                         onError={(e) => {
                           e.currentTarget.src =
-                            'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1000&q=80';
+                            'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1000&q=80&fm=webp';
                         }}
                       />
                       <div className="service-img-overlay" />
@@ -822,13 +836,15 @@ export default function HomePageView({
                     aria-label={displayedServices[2].title}
                   >
                     <div className="service-img-layer">
-                      <img
-                        src={displayedServices[2].imageUrl}
+                      <Image
+                        src={toWebpUrl(displayedServices[2].imageUrl)}
                         alt={displayedServices[2].title}
-                        loading="lazy"
+                        width={900}
+                        height={700}
+                        unoptimized={displayedServices[2].imageUrl.includes('/_next/image')}
                         onError={(e) => {
                           e.currentTarget.src =
-                            'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=80';
+                            'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=80&fm=webp';
                         }}
                       />
                       <div className="service-img-overlay" />
@@ -1018,7 +1034,7 @@ export default function HomePageView({
                     return (
                       <React.Fragment key={project.id}>
                         <div className="gallery-tile tile-img">
-                          <img src={project.imageUrl} alt={project.name} loading="lazy" />
+                          <Image src={toWebpUrl(project.imageUrl)} alt={project.name} width={720} height={540} />
                           <div className="tile-hover-info">
                             <span className="hover-loc">{project.category}</span>
                             <h4 className="hover-title">{project.name}</h4>
@@ -1039,7 +1055,7 @@ export default function HomePageView({
 
                   return (
                     <div key={project.id} className="gallery-tile tile-img">
-                      <img src={project.imageUrl} alt={project.name} loading="lazy" />
+                      <Image src={toWebpUrl(project.imageUrl)} alt={project.name} width={720} height={540} />
                       <div className="tile-hover-info">
                         <span className="hover-loc">{project.category}</span>
                         <h4 className="hover-title">{project.name}</h4>
@@ -1104,11 +1120,12 @@ export default function HomePageView({
             {/* Left Side: Large Square Image with Inset Caption */}
             <div className="faq-image-column">
               <div className="faq-image-box">
-                <img
-                  src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80"
+                <Image
+                  src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80&fm=webp"
                   alt="Architecture workshop and technical planning"
+                  width={900}
+                  height={900}
                   className="faq-img"
-                  loading="lazy"
                 />
                 <div className="faq-image-caption">
                   <span className="caption-tag">CONSULTING &amp; SCOPE</span>
@@ -1169,7 +1186,7 @@ export default function HomePageView({
               <div className="footer-brand-logo">
                 <div style={{ position: 'relative', width: 38, height: 38 }}>
                   <Image
-                    src="/eliweb-logo.png"
+                    src="/eliweb-logo.webp"
                     alt="EliWeb Logo"
                     fill
                     sizes="38px"
