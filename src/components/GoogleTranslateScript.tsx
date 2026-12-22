@@ -1,21 +1,50 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Script from 'next/script';
 
+function hasNonEnglishPreference(): boolean {
+  try {
+    const cookieMatch = document.cookie.match(/googtrans=\/(?:auto|en)\/([a-zA-Z-]+)/i);
+    if (cookieMatch && cookieMatch[1].toLowerCase() !== 'en') {
+      return true;
+    }
+    const saved = localStorage.getItem('eliweb_lang');
+    return Boolean(saved && saved.toUpperCase() !== 'EN');
+  } catch {
+    return false;
+  }
+}
+
 export default function GoogleTranslateScript() {
+  const [shouldLoadScript, setShouldLoadScript] = useState(false);
+
   useEffect(() => {
-    // Keep body at top: 0 if Google Translate tries to push it down
-    const resetBodyTop = () => {
+    // Only load Google Translate widget when a translated language is active
+    if (!hasNonEnglishPreference()) {
+      return;
+    }
+    setShouldLoadScript(true);
+
+    // Keep body at top: 0 and ensure injected select has an accessible label
+    const handleDomMutations = () => {
       if (document.body.style.top && document.body.style.top !== '0px') {
         document.body.style.top = '0px';
       }
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo && !combo.getAttribute('aria-label')) {
+        combo.setAttribute('aria-label', 'Website language translator');
+      }
     };
 
-    const observer = new MutationObserver(resetBodyTop);
-    observer.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+    const observer = new MutationObserver(handleDomMutations);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['style'],
+      childList: true,
+      subtree: true,
+    });
 
-    // Define global initialization function for Google Translate
     (window as unknown as { googleTranslateElementInit?: () => void }).googleTranslateElementInit = function () {
       const win = window as unknown as {
         google?: {
@@ -54,9 +83,9 @@ export default function GoogleTranslateScript() {
 
   return (
     <>
-      {/* Positioned off-screen instead of display:none so Google Translate computes layout and mounts the .goog-te-combo dropdown */}
       <div
         id="google_translate_element"
+        aria-hidden="true"
         style={{
           position: 'fixed',
           left: '-9999px',
@@ -69,11 +98,13 @@ export default function GoogleTranslateScript() {
           zIndex: -1,
         }}
       />
-      <Script
-        id="google-translate-script"
-        src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-        strategy="afterInteractive"
-      />
+      {shouldLoadScript && (
+        <Script
+          id="google-translate-script"
+          src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          strategy="afterInteractive"
+        />
+      )}
     </>
   );
 }

@@ -131,8 +131,36 @@ export default function HomePageView({
   }, [headlineIdx, extendedHeadlineItems.length]);
 
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const featureVideoRef = useRef<HTMLVideoElement>(null);
+  const [isDesktopViewport, setIsDesktopViewport] = useState(false);
+  const [loadFeatureVideo, setLoadFeatureVideo] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 769px)');
+    const syncViewport = () => setIsDesktopViewport(mq.matches);
+    syncViewport();
+    mq.addEventListener('change', syncViewport);
+    return () => mq.removeEventListener('change', syncViewport);
+  }, []);
+
+  useEffect(() => {
+    const featureEl = featureVideoRef.current;
+    if (!featureEl) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setLoadFeatureVideo(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+    observer.observe(featureEl);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktopViewport) return;
     const video = heroVideoRef.current;
     if (!video) return;
 
@@ -155,7 +183,7 @@ export default function HomePageView({
       video.removeEventListener('canplay', applyPlaybackRate);
       video.removeEventListener('play', applyPlaybackRate);
     };
-  }, []);
+  }, [isDesktopViewport]);
 
   // Active slide index for services showcase carousel
   const [serviceSlideIndex, setServiceSlideIndex] = useState(0);
@@ -305,34 +333,41 @@ export default function HomePageView({
             </div>
 
             <div className="hero-dark-canvas">
-              {/* Background Video (Desktop) */}
-              <div className="hero-video-bg-container" aria-hidden="true">
-                <video
-                  ref={heroVideoRef}
-                  className="bg-video"
-                  autoPlay
-                  muted
-                  playsInline
-                  preload="auto"
-                  onLoadedMetadata={(e) => {
-                    e.currentTarget.playbackRate = 2.0;
-                  }}
-                  onPlay={(e) => {
-                    e.currentTarget.playbackRate = 2.0;
-                  }}
-                >
-                  <source
-                    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4"
-                    type="video/mp4"
-                  />
-                </video>
-              </div>
+              {/* Background Video (Desktop only — avoided on mobile for fast LCP) */}
+              {isDesktopViewport && (
+                <div className="hero-video-bg-container" aria-hidden="true">
+                  <video
+                    ref={heroVideoRef}
+                    className="bg-video"
+                    autoPlay
+                    muted
+                    playsInline
+                    preload="metadata"
+                    onLoadedMetadata={(e) => {
+                      e.currentTarget.playbackRate = 2.0;
+                    }}
+                    onPlay={(e) => {
+                      e.currentTarget.playbackRate = 2.0;
+                    }}
+                  >
+                    <source
+                      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                </div>
+              )}
 
               {/* Mobile-only Hero Image (hidden on desktop) */}
               <div className="hero-mobile-image-bg" aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/hero-mobile-hand.webp"
                   alt=""
+                  width={1122}
+                  height={1402}
+                  decoding="async"
+                  fetchPriority="high"
                   className="hero-mobile-hand-img"
                 />
               </div>
@@ -368,6 +403,7 @@ export default function HomePageView({
                             return (
                               <div
                                 key={idx}
+                                aria-hidden={!isCurrent}
                                 className={`headline-rotator-item ${item.colorClass} ${isCurrent ? 'is-active' : 'is-inactive'
                                   }`}
                               >
@@ -498,31 +534,6 @@ export default function HomePageView({
                           <span className="review-card-label">Google Reviews</span>
                         </div>
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Mobile In-Flow Video (shows directly after Upwork & Review stars on mobile) */}
-                  <div className="hero-mobile-video-slot" aria-hidden="true">
-                    <div className="hero-mobile-video-card">
-                      <video
-                        className="hero-mobile-video-element"
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="auto"
-                        onLoadedMetadata={(e) => {
-                          e.currentTarget.playbackRate = 2.0;
-                        }}
-                        onPlay={(e) => {
-                          e.currentTarget.playbackRate = 2.0;
-                        }}
-                      >
-                        <source
-                          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4"
-                          type="video/mp4"
-                        />
-                      </video>
                     </div>
                   </div>
 
@@ -682,6 +693,7 @@ export default function HomePageView({
                         alt={displayedServices[0].title}
                         width={900}
                         height={700}
+                        sizes="(max-width: 768px) 100vw, 420px"
                         unoptimized={displayedServices[0].imageUrl.includes('/_next/image')}
                         onError={(e) => {
                           e.currentTarget.src =
@@ -737,6 +749,7 @@ export default function HomePageView({
                         alt={displayedServices[1].title}
                         width={900}
                         height={700}
+                        sizes="(max-width: 768px) 100vw, 420px"
                         unoptimized={displayedServices[1].imageUrl.includes('/_next/image')}
                         onError={(e) => {
                           e.currentTarget.src =
@@ -841,6 +854,7 @@ export default function HomePageView({
                         alt={displayedServices[2].title}
                         width={900}
                         height={700}
+                        sizes="(max-width: 768px) 100vw, 420px"
                         unoptimized={displayedServices[2].imageUrl.includes('/_next/image')}
                         onError={(e) => {
                           e.currentTarget.src =
@@ -969,11 +983,14 @@ export default function HomePageView({
               <div className="feature-image-col">
                 <div className="framed-image-box">
                   <video
-                    src="https://www.glideapps.com/images/new/apps-anywhere/responsive-devices.mp4"
-                    autoPlay
+                    ref={featureVideoRef}
+                    src={loadFeatureVideo ? 'https://www.glideapps.com/images/new/apps-anywhere/responsive-devices.mp4' : undefined}
+                    autoPlay={loadFeatureVideo}
                     loop
                     muted
                     playsInline
+                    preload="none"
+                    aria-hidden="true"
                     className="feature-main-video"
                   />
                   <div className="image-floating-badge">
@@ -1034,10 +1051,10 @@ export default function HomePageView({
                     return (
                       <React.Fragment key={project.id}>
                         <div className="gallery-tile tile-img">
-                          <Image src={toWebpUrl(project.imageUrl)} alt={project.name} width={720} height={540} />
+                          <Image src={toWebpUrl(project.imageUrl)} alt={project.name} width={720} height={540} sizes="(max-width: 768px) 100vw, 360px" />
                           <div className="tile-hover-info">
                             <span className="hover-loc">{project.category}</span>
-                            <h4 className="hover-title">{project.name}</h4>
+                            <h3 className="hover-title">{project.name}</h3>
                           </div>
                         </div>
 
@@ -1055,10 +1072,10 @@ export default function HomePageView({
 
                   return (
                     <div key={project.id} className="gallery-tile tile-img">
-                      <Image src={toWebpUrl(project.imageUrl)} alt={project.name} width={720} height={540} />
+                      <Image src={toWebpUrl(project.imageUrl)} alt={project.name} width={720} height={540} sizes="(max-width: 768px) 100vw, 360px" />
                       <div className="tile-hover-info">
                         <span className="hover-loc">{project.category}</span>
-                        <h4 className="hover-title">{project.name}</h4>
+                        <h3 className="hover-title">{project.name}</h3>
                       </div>
                     </div>
                   );
@@ -1125,11 +1142,12 @@ export default function HomePageView({
                   alt="Architecture workshop and technical planning"
                   width={900}
                   height={900}
+                  sizes="(max-width: 768px) 100vw, 520px"
                   className="faq-img"
                 />
                 <div className="faq-image-caption">
                   <span className="caption-tag">CONSULTING &amp; SCOPE</span>
-                  <h4>Need custom technical solutions or immediate development?</h4>
+                  <h3>Need custom technical solutions or immediate development?</h3>
                   <p>Our senior architects answer all inquiries directly within 24 hours.</p>
                   <button
                     type="button"
@@ -1164,7 +1182,7 @@ export default function HomePageView({
       <div className="footer-blueprint-banner " style={{ paddingBottom: '2rem' }}>
         <div className="blueprint-overlay">
           <div className="blueprint-tag">DISCOVERY &amp; PROTOTYPING LAB</div>
-          <h3 className="blueprint-title">Crafting Tomorrow&apos;s Digital Standards</h3>
+          <h2 className="blueprint-title">Crafting Tomorrow&apos;s Digital Standards</h2>
           <p className="blueprint-desc">
             From headless commerce architectures to cinematic video production, we partner with visionary brands across the globe.
           </p>
@@ -1201,7 +1219,7 @@ export default function HomePageView({
               </p>
 
               <div className="newsletter-widget">
-                <h4 className="newsletter-title">Subscribe to the Digital Journal</h4>
+                <h3 className="newsletter-title">Subscribe to the Digital Journal</h3>
                 <p className="newsletter-sub">Quarterly insights on design systems, Next.js architecture, and marketing.</p>
                 <NewsletterForm />
               </div>
@@ -1209,7 +1227,7 @@ export default function HomePageView({
 
             {/* Column 2: Quick Links from Prisma */}
             <div className="footer-col col-links">
-              <h4 className="footer-col-title">Navigation &amp; Services</h4>
+              <h3 className="footer-col-title">Navigation &amp; Services</h3>
               <ul className="footer-nav">
                 {footerLinks.map((link) => (
                   <li key={link.id}>
@@ -1221,7 +1239,7 @@ export default function HomePageView({
 
             {/* Column 3: Contact Details & Social Icons */}
             <div className="footer-col col-contact">
-              <h4 className="footer-col-title">Global Reach</h4>
+              <h3 className="footer-col-title">Global Reach</h3>
               <div className="studio-locations">
                 <div className="studio-item">
                   <strong>Headquarters</strong>

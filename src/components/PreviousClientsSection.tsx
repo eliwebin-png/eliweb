@@ -163,9 +163,9 @@ export default function PreviousClientsSection({
           {/* Left Inline "Our Clients" Box (Right before the logos / navigation arrow) */}
           <div className="clients-inline-title-box">
             <span className="clients-inline-tag">{badgeText || '✦ TRUSTED'}</span>
-            <h3 className="clients-inline-title">
+            <h2 className="clients-inline-title">
               {titlePrefix} <span className="clients-title-gradient">{titleGradient}</span>
-            </h3>
+            </h2>
           </div>
 
           {/* Left Arrow Button */}
@@ -183,16 +183,22 @@ export default function PreviousClientsSection({
           {/* Cards Scroll Track */}
           <div className="our-clients-scroll-track" ref={trackRef}>
             {clientsList.map((client) => {
+              const resolvedLogo = toWebpUrl(client.logoUrl, '/eliweb-logo.webp');
+              const isInlineOrSvg =
+                resolvedLogo.startsWith('data:') ||
+                resolvedLogo.toLowerCase().endsWith('.svg') ||
+                resolvedLogo.includes('/_next/image');
               const hasLink = Boolean(client.website && client.website.trim().length > 0);
               const cardContent = (
                 <div className="client-white-card-inner">
                   <Image
-                    src={toWebpUrl(client.logoUrl, '/eliweb-logo.webp')}
+                    src={resolvedLogo}
                     alt={client.name || 'Client Logo'}
                     width={130}
                     height={100}
+                    sizes="130px"
                     className="client-card-logo-img"
-                    unoptimized
+                    unoptimized={isInlineOrSvg}
                   />
                   {hasLink && (
                     <span className="client-external-link-hint" title={`Visit ${client.name}`}>
@@ -239,7 +245,7 @@ export default function PreviousClientsSection({
         </div>
 
         {/* Pagination Dots (3 Dots matching the design) */}
-        <div className="clients-pagination-dots" role="tablist" aria-label="Client slides">
+        <div className="clients-pagination-dots" role="group" aria-label="Client slides">
           {[0, 1, 2].map((idx) => (
             <button
               key={idx}
@@ -247,7 +253,7 @@ export default function PreviousClientsSection({
               className={`clients-dot ${activeDot === idx ? 'clients-dot-active' : ''}`}
               onClick={() => scrollToDot(idx)}
               aria-label={`Go to slide group ${idx + 1}`}
-              aria-selected={activeDot === idx}
+              aria-pressed={activeDot === idx}
             />
           ))}
         </div>

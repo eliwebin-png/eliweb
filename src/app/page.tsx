@@ -4,7 +4,7 @@ import { dbQuery } from '@/lib/db';
 import HomePageView from '@/components/HomePageView';
 import { buildPageMetadata } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [heroData, siteSettingsData] = await Promise.all([

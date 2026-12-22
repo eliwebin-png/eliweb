@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import GoogleTranslateScript from '@/components/GoogleTranslateScript';
+import CollectChatLoader from '@/components/CollectChatLoader';
 import { getSiteUrl, getAbsoluteOgImageUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
@@ -145,6 +145,12 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" type="image/png" href="/favicon1.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}
@@ -156,14 +162,7 @@ export default function RootLayout({
           <GoogleTranslateScript />
         </LanguageProvider>
 
-        {/* Collect.chat Interactive Chatbot Widget */}
-        <Script
-          id="collect-chat-launcher"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w, d) { w.CollectId = "6ae622526b71bfd0484cb359"; var h = d.head || d.getElementsByTagName("head")[0]; var s = d.createElement("script"); s.setAttribute("type", "text/javascript"); s.async=true; s.setAttribute("src", "https://collectcdn.com/launcher.js"); h.appendChild(s); })(window, document);`,
-          }}
-        />
+        <CollectChatLoader />
       </body>
     </html>
   );

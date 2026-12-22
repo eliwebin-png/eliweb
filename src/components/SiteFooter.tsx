@@ -32,7 +32,7 @@ export default function SiteFooter({
       <div className="footer-blueprint-banner" style={{ paddingBottom: '2rem' }}>
         <div className="blueprint-overlay">
           <div className="blueprint-tag">DISCOVERY &amp; PROTOTYPING LAB</div>
-          <h3 className="blueprint-title">Crafting Tomorrow&apos;s Digital Standards</h3>
+          <h2 className="blueprint-title">Crafting Tomorrow&apos;s Digital Standards</h2>
           <p className="blueprint-desc">
             From headless commerce architectures to cinematic video production, we partner with visionary brands across the globe.
           </p>
@@ -78,7 +78,7 @@ export default function SiteFooter({
             </p>
 
             <div className="newsletter-widget">
-              <h4 className="newsletter-title">Subscribe to the Digital Journal</h4>
+              <h3 className="newsletter-title">Subscribe to the Digital Journal</h3>
               <p className="newsletter-sub">Quarterly insights on design systems, Next.js architecture, and marketing.</p>
               <NewsletterForm />
             </div>
@@ -86,7 +86,7 @@ export default function SiteFooter({
 
           {/* Column 2: Quick Links */}
           <div className="footer-col col-links">
-            <h4 className="footer-col-title">Navigation &amp; Services</h4>
+            <h3 className="footer-col-title">Navigation &amp; Services</h3>
             <ul className="footer-nav">
               {linksToRender.map((link) => (
                 <li key={link.id}>
@@ -98,7 +98,7 @@ export default function SiteFooter({
 
           {/* Column 3: Contact Details & Social Icons */}
           <div className="footer-col col-contact">
-            <h4 className="footer-col-title">Global Reach</h4>
+            <h3 className="footer-col-title">Global Reach</h3>
             <div className="studio-locations">
               <div className="studio-item">
                 <strong>Headquarters</strong>

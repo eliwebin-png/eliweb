@@ -292,6 +292,7 @@ export default function DigitalServicesSection({ onOpenContact, services }: Digi
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
+      <h2 className="sr-only">Complete Digital Presence Services</h2>
       {/* Background Subtle Ambience with Brand Logo Colors */}
       <div className="dss-bg-layer" aria-hidden="true">
         <div className="dss-bg-radial" />
@@ -362,7 +363,7 @@ export default function DigitalServicesSection({ onOpenContact, services }: Digi
                 alt="Professional Digital Presence Architect & Full-Stack Developer"
                 width={560}
                 height={680}
-                priority
+                sizes="(max-width: 768px) 90vw, 420px"
                 className="dss-person-image"
                 style={{
                   objectFit: 'contain',
@@ -458,11 +459,10 @@ export default function DigitalServicesSection({ onOpenContact, services }: Digi
             F. 5-SECOND ROTATOR CONTROLS (Pills with live auto-timer indicator)
             ==================================================================== */}
         <div className="dss-rotator-container">
-          <div className="dss-rotator-bar" role="tablist" aria-label="Digital Services Switcher">
+          <div className="dss-rotator-bar" role="group" aria-label="Digital Services Switcher">
             <button
               type="button"
-              role="tab"
-              aria-selected={activePair === 0}
+              aria-pressed={activePair === 0}
               className={`dss-rotator-btn ${activePair === 0 ? 'is-active' : ''}`}
               onClick={() => handleManualSwitch(0)}
             >
@@ -477,8 +477,7 @@ export default function DigitalServicesSection({ onOpenContact, services }: Digi
 
             <button
               type="button"
-              role="tab"
-              aria-selected={activePair === 1}
+              aria-pressed={activePair === 1}
               className={`dss-rotator-btn ${activePair === 1 ? 'is-active' : ''}`}
               onClick={() => handleManualSwitch(1)}
             >
