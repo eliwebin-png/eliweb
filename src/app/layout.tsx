@@ -52,9 +52,9 @@ export const metadata: Metadata = {
       {
         url: ogImageUrl,
         secureUrl: ogImageUrl,
-        width: 1200,
-        height: 675,
-        type: 'image/jpeg',
+        width: 1672,
+        height: 941,
+        type: 'image/webp',
         alt: 'EliWeb.in — Modern Digital Engineering & Architecture',
       },
     ],
