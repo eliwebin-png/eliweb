@@ -268,7 +268,7 @@ export default function SingleRecordSettings() {
                       type="text"
                       value={val}
                       onChange={(e) => handleValueChange(s.key, e.target.value)}
-                      placeholder={s.type === 'image' ? 'Paste URL (/og-image.webp) or choose image file...' : undefined}
+                      placeholder={s.type === 'image' ? 'Paste URL (/og-image.jpg) or external PNG/JPG link...' : undefined}
                       style={styles.input}
                     />
                   )}

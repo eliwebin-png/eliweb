@@ -701,7 +701,7 @@ async function main() {
                   },
                   {
                         "key": "og_image",
-                        "value": "/og-image.webp"
+                        "value": "/og-image.jpg"
                   }
             ],
       });

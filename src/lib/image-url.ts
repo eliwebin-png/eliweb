@@ -1,13 +1,13 @@
 /**
  * Normalizes known local and CDN image URLs to serve fast WebP assets.
  */
-const LOCAL_WEBP_EXT_REGEX = /^\/(?!og-image\.png$|favicon1\.png$)([^?#]+\.)(png|jpe?g|avif|svg)([?#].*)?$/i;
+const LOCAL_WEBP_EXT_REGEX = /^\/(?!og-image\.(?:png|jpe?g)$|favicon1\.png$)([^?#]+\.)(png|jpe?g|avif|svg)([?#].*)?$/i;
 
 export function toWebpUrl(url?: string | null, fallback = '/eliweb-logo.webp'): string {
   if (!url || !url.trim()) return fallback;
   const trimmed = url.trim();
 
-  // Convert local non-WebP assets (except og-image.webp and favicon1.png)
+  // Convert local non-WebP assets (except og-image.jpg/png and favicon1.png)
   if (trimmed.startsWith('/')) {
     return trimmed.replace(LOCAL_WEBP_EXT_REGEX, '/$1webp$3');
   }

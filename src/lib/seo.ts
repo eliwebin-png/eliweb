@@ -26,18 +26,33 @@ export function getSiteUrl(): string {
   return FALLBACK_SITE_URL;
 }
 
-export const DEFAULT_OG_IMAGE_PATH = '/og-image.webp';
+export const DEFAULT_OG_IMAGE_PATH = '/og-image.jpg';
 
 export function getAbsoluteOgImageUrl(imagePath?: string | null): string {
   const siteUrl = getSiteUrl();
-  if (!imagePath || imagePath === '/eliweb-logo.png') {
+  const trimmed = imagePath?.trim();
+  if (
+    !trimmed ||
+    trimmed === '/eliweb-logo.png' ||
+    trimmed === '/eliweb-logo.webp' ||
+    trimmed === '/og-image.png' ||
+    trimmed === '/og-image.webp' ||
+    trimmed.startsWith('data:')
+  ) {
     return `${siteUrl}${DEFAULT_OG_IMAGE_PATH}`;
   }
-  if (/^https?:\/\//i.test(imagePath)) {
-    return imagePath;
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
   }
-  const normalized = imagePath.startsWith('/') ? imagePath : `/${imagePath}`;
+  const normalized = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
   return `${siteUrl}${normalized}`;
+}
+
+function inferOgImageType(url: string): 'image/png' | 'image/jpeg' | 'image/webp' {
+  const clean = url.split('?')[0].toLowerCase();
+  if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+  if (clean.endsWith('.webp')) return 'image/webp';
+  return 'image/png';
 }
 
 interface BuildPageMetadataInput {
@@ -78,8 +93,8 @@ export function buildPageMetadata({
           url: ogImageUrl,
           secureUrl: ogImageUrl.startsWith('https://') ? ogImageUrl : undefined,
           width: 1200,
-          height: 630,
-          type: 'image/png',
+          height: 675,
+          type: inferOgImageType(ogImageUrl),
           alt: title,
         },
       ],
