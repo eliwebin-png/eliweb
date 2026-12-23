@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { hasMeaningfulBlogContent } from '@/lib/blog-sanitize';
 
 // ---------- HeroContent ----------
 export const heroContentSchema = z.object({
@@ -113,11 +114,15 @@ export const footerLinkSchema = z.object({
 
 // ---------- Post ----------
 export const postSchema = z.object({
-  title: z.string().min(1, 'Title is required'),
-  slug: z.string().min(1, 'Slug is required'),
-  excerpt: z.string().min(1, 'Excerpt is required'),
-  content: z.string().min(1, 'Content is required'),
-  coverImageUrl: z.string().min(1, 'Cover image URL is required'),
+  title: z.string().trim().min(1, 'Title is required'),
+  slug: z.string().trim().optional().default(''),
+  excerpt: z.string().trim().optional().default(''),
+  content: z
+    .string()
+    .refine((val) => hasMeaningfulBlogContent(val), 'Blog content cannot be empty'),
+  coverImageUrl: z.string().trim().optional().default(''),
+  category: z.string().trim().optional().default('Digital Engineering'),
+  tags: z.array(z.string().trim()).optional().default([]),
   published: z.boolean().optional().default(false),
 });
 

@@ -8,6 +8,8 @@ import HeaderNav from '@/components/HeaderNav';
 import SiteFooter from '@/components/SiteFooter';
 import { getSiteUrl, getAbsoluteOgImageUrl } from '@/lib/seo';
 import { toWebpUrl } from '@/lib/image-url';
+import { normalizeBlogContentForDisplay } from '@/lib/blog-sanitize';
+import { parseBlogMetaFromSettingsValue, resolveBlogPostMeta } from '@/lib/blog-meta';
 
 export const dynamic = 'force-dynamic';
 
@@ -114,14 +116,9 @@ By structuring high-retention video arcs around problem identification, structur
     };
   }
 
-  const postCategoryMap: Record<string, { category: string; author: string }> = {
-    'architecting-for-speed': { category: 'Software Architecture', author: 'Elena Rostova' },
-    'editorial-web-design': { category: 'Design & UI/UX', author: 'Marcus Vance' },
-    'psychology-of-video-conversion': { category: 'Video & Content', author: 'David Chen' },
-    'prisma-orm-best-practices': { category: 'Database Engineering', author: 'Kavita Sharma' },
-  };
-
-  const meta = postCategoryMap[article.slug] || { category: 'Digital Engineering', author: 'EliWeb Editorial' };
+  const metaMap = parseBlogMetaFromSettingsValue(settings.blog_posts_meta);
+  const meta = resolveBlogPostMeta(metaMap, article.id, article.slug);
+  const sanitizedContentHtml = normalizeBlogContentForDisplay(article.content);
 
   const formattedDate = new Date(article.createdAt).toLocaleDateString('en-US', {
     month: 'long',
@@ -129,7 +126,7 @@ By structuring high-retention video arcs around problem identification, structur
     year: 'numeric',
   });
 
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -184,6 +181,15 @@ By structuring high-retention video arcs around problem identification, structur
               <span style={styles.dot}>•</span>
               <time style={styles.date}>{formattedDate}</time>
             </div>
+            {meta.tags.length > 0 && (
+              <div style={styles.tagsRow}>
+                {meta.tags.map((tag) => (
+                  <span key={tag} style={styles.tagPill}>
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </header>
 
           {/* Cover Image */}
@@ -195,19 +201,18 @@ By structuring high-retention video arcs around problem identification, structur
                 width={1200}
                 height={640}
                 style={styles.coverImg}
+                unoptimized={article.coverImageUrl.startsWith('data:')}
                 priority
               />
             </div>
           )}
 
-          {/* Content Body */}
-          <div style={styles.contentBody}>
-            {article.content.split('\n\n').map((paragraph, idx) => (
-              <p key={idx} style={styles.paragraph}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          {/* Sanitized Rich HTML Content Body */}
+          <div
+            className="blog-prose"
+            style={styles.contentBody}
+            dangerouslySetInnerHTML={{ __html: sanitizedContentHtml }}
+          />
 
           {/* Consultation CTA Banner */}
           <div style={styles.ctaBanner}>
@@ -282,6 +287,21 @@ const styles: Record<string, React.CSSProperties> = {
   },
   date: {
     color: '#8E8A82',
+  },
+  tagsRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '8px',
+    marginTop: '14px',
+  },
+  tagPill: {
+    fontSize: '0.78rem',
+    fontWeight: 600,
+    color: '#0066FF',
+    background: 'rgba(0, 102, 255, 0.08)',
+    border: '1px solid rgba(0, 102, 255, 0.18)',
+    padding: '4px 10px',
+    borderRadius: '999px',
   },
   coverWrapper: {
     borderRadius: '16px',

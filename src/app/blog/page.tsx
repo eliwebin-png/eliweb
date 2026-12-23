@@ -8,6 +8,8 @@ import BlogHeroSection from '@/components/BlogHeroSection';
 import SiteFooter from '@/components/SiteFooter';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 import { toWebpUrl } from '@/lib/image-url';
+import { extractPlainTextFromHtml } from '@/lib/blog-sanitize';
+import { parseBlogMetaFromSettingsValue, resolveBlogPostMeta } from '@/lib/blog-meta';
 
 export const dynamic = 'force-dynamic';
 
@@ -83,24 +85,20 @@ export default async function BlogPage() {
     },
   ];
 
-  const postCategoryMap: Record<string, { category: string; author: string }> = {
-    'architecting-for-speed': { category: 'Software Architecture', author: 'Elena Rostova' },
-    'editorial-web-design': { category: 'Design & UI/UX', author: 'Marcus Vance' },
-    'psychology-of-video-conversion': { category: 'Video & Content', author: 'David Chen' },
-    'prisma-orm-best-practices': { category: 'Database Engineering', author: 'Kavita Sharma' },
-  };
+  const metaMap = parseBlogMetaFromSettingsValue(settings.blog_posts_meta);
 
   const articles =
     dbPosts.length > 0
       ? dbPosts.map((p, idx) => {
-          const meta = postCategoryMap[p.slug] || { category: 'Digital Engineering', author: 'EliWeb Editorial' };
+          const meta = resolveBlogPostMeta(metaMap, p.id, p.slug);
+          const wordCount = extractPlainTextFromHtml(p.content).split(/\s+/).filter(Boolean).length;
           return {
             id: p.id,
             slug: p.slug,
             title: p.title,
             excerpt: p.excerpt,
             category: meta.category,
-            readTime: `${Math.max(3, Math.ceil(p.content.split(' ').length / 180))} min read`,
+            readTime: `${Math.max(1, Math.ceil(wordCount / 180))} min read`,
             date: new Date(p.createdAt).toLocaleDateString('en-US', {
               month: 'long',
               day: 'numeric',

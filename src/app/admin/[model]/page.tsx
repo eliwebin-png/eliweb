@@ -7,6 +7,7 @@ import ModelTable from '@/components/admin/ModelTable';
 import ModelFormModal from '@/components/admin/ModelFormModal';
 import SingleRecordHero from '@/components/admin/SingleRecordHero';
 import SingleRecordSettings from '@/components/admin/SingleRecordSettings';
+import AdminBlogPageEditor from '@/app/admin/pages/blog/page';
 import { useToast } from '@/components/admin/ToastContext';
 
 interface PageProps {
@@ -41,6 +42,10 @@ export default function AdminModelPage({ params }: PageProps) {
 
   if (model === 'site-settings') {
     return <SingleRecordSettings />;
+  }
+
+  if (model === 'post') {
+    return <AdminBlogPageEditor />;
   }
 
   const fetchData = async () => {

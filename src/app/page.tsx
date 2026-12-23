@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import { dbQuery } from '@/lib/db';
 import HomePageView from '@/components/HomePageView';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 
 export const revalidate = 60;
 
@@ -147,7 +147,7 @@ export default async function HomePage() {
     { id: 'fl6', column: 'company', label: 'Direct Consultation', url: '#contact' },
   ];
 
-  const siteUrl = (process.env.NEXTAUTH_URL || 'https://eliweb.in').replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
 
   const websiteSchema = {
     '@context': 'https://schema.org',
